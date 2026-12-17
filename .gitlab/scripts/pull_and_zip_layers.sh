@@ -25,6 +25,9 @@ unzip -q ../dd-java-agent.jar
 rm -f ../dd-java-agent.jar
 # Remove unwanted folders
 rm -rf profiling && rm -rf iast && rm -rf cws-tls && rm -rf ci-visibility && rm -rf logs-intake
+# The profiler native library is loaded only when profiling is on (removed above);
+# crash tracking falls back to JMX without it
+rm -rf shared/META-INF/native-libs
 
 # Remove Windows-specific folders
 rm -rf shared/jnr/posix/windows
