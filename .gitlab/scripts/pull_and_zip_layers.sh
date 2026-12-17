@@ -44,8 +44,10 @@ rm -f shared/jni/i386-Windows/jffi-1.2.dll
 rm -f shared/jni/x86_64-Windows/jffi-1.2.dll
 rm -f shared/jni/aarch64-Windows/jffi-1.2.dll
 
-# Lambda runs on glibc Linux: remove musl, Windows and macOS native libraries
+# Lambda runs on glibc Linux on x86_64 or arm64: remove all other native libraries
 rm -rf shared/META-INF/native-libs/linux-x64-musl shared/META-INF/native-libs/linux-arm64-musl
+rm -rf shared/jni/i386-Linux shared/jni/arm-Linux shared/jni/riscv64-Linux
+rm -rf inst/com/sun/jna/linux-arm inst/com/sun/jna/linux-x86
 rm -rf shared/datadog/jpountz/util/windows shared/jni/Darwin
 rm -rf inst/com/sun/jna/win32-* inst/com/sun/jna/darwin-* inst/win32-*
 
