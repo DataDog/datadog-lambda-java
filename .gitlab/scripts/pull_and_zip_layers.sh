@@ -44,6 +44,11 @@ rm -f shared/jni/i386-Windows/jffi-1.2.dll
 rm -f shared/jni/x86_64-Windows/jffi-1.2.dll
 rm -f shared/jni/aarch64-Windows/jffi-1.2.dll
 
+# Lambda runs on glibc Linux: remove musl, Windows and macOS native libraries
+rm -rf shared/META-INF/native-libs/linux-x64-musl shared/META-INF/native-libs/linux-arm64-musl
+rm -rf shared/datadog/jpountz/util/windows shared/jni/Darwin
+rm -rf inst/com/sun/jna/win32-* inst/com/sun/jna/darwin-* inst/win32-*
+
 # Repackage the cleaned jar (zip with manifest first for proper jar structure)
 zip ../dd-java-agent.jar META-INF/MANIFEST.MF
 zip -r ../dd-java-agent.jar * -x META-INF/MANIFEST.MF
