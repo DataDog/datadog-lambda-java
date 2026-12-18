@@ -42,6 +42,10 @@ rm -rf appsec/native_libs/macos
 rm -rf appsec/native_libs/linux/x86_64/musl
 rm -rf appsec/native_libs/linux/aarch64/musl
 
+# minify the bundled WAF rules
+jq -c . appsec/default_config.json > default_config.min.json
+mv default_config.min.json appsec/default_config.json
+
 # Remove Windows-specific files
 rm -f shared/jni/i386-Windows/jffi-1.2.dll
 rm -f shared/jni/x86_64-Windows/jffi-1.2.dll
